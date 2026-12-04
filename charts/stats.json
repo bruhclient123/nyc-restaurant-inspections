@@ -1,0 +1,56 @@
+{
+  "All NYC": {
+    "restaurants": 27135,
+    "graded": 24513,
+    "a_today": 0.8949,
+    "a_first": 0.6014,
+    "reinsp_a": 0.6267,
+    "mice": 0.3026,
+    "pests": 0.5307
+  },
+  "Manhattan": {
+    "restaurants": 10685,
+    "graded": 9606,
+    "a_today": 0.9071,
+    "a_first": 0.6209,
+    "reinsp_a": 0.6519,
+    "mice": 0.2626,
+    "pests": 0.5016
+  },
+  "Brooklyn": {
+    "restaurants": 6964,
+    "graded": 6252,
+    "a_today": 0.9036,
+    "a_first": 0.6175,
+    "reinsp_a": 0.6265,
+    "mice": 0.3281,
+    "pests": 0.5432
+  },
+  "Queens": {
+    "restaurants": 6109,
+    "graded": 5566,
+    "a_today": 0.8636,
+    "a_first": 0.568,
+    "reinsp_a": 0.5754,
+    "mice": 0.3257,
+    "pests": 0.5541
+  },
+  "Bronx": {
+    "restaurants": 2392,
+    "graded": 2222,
+    "a_today": 0.892,
+    "a_first": 0.5826,
+    "reinsp_a": 0.6327,
+    "mice": 0.3432,
+    "pests": 0.5844
+  },
+  "Staten Island": {
+    "restaurants": 985,
+    "graded": 867,
+    "a_today": 0.9043,
+    "a_first": 0.5452,
+    "reinsp_a": 0.7204,
+    "mice": 0.3137,
+    "pests": 0.4822
+  }
+}

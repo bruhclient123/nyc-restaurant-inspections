@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Behind the Letter Grade · NYC Restaurant Inspections · Elhadji Keita</title>
+  <meta name="description" content="An interactive analysis of 90,000+ NYC restaurant health inspections (2023–2026): 9 in 10 restaurants display an A, but only 6 in 10 earn one on the first try.">
+  <meta property="og:title" content="Behind the Letter Grade: NYC Restaurant Inspections">
+  <meta property="og:description" content="9 in 10 NYC restaurants display an A. Only 6 in 10 earn it on the first try.">
+  <meta property="og:image" content="https://bruhclient123.github.io/nyc-restaurant-inspections/charts/funnel.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://bruhclient123.github.io/style.css">
+  <style>
+    .report { max-width: 860px; margin: 0 auto; }
+    .report-hero { padding: 56px 0 24px; }
+    .report-hero h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 18px; }
+    .byline { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 22px; }
+    .byline a { color: var(--cyan); }
+    .controls {
+      position: sticky; top: 72px; z-index: 40; margin: 30px 0 10px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: rgba(11,15,23,.88); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px;
+    }
+    .controls label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .boro-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .boro-btns button {
+      font: 500 13px var(--sans); color: var(--muted); background: transparent; cursor: pointer;
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; transition: all .2s;
+    }
+    .boro-btns button:hover { color: var(--text); border-color: var(--border-strong); }
+    .boro-btns button.on { color: #0b0f17; background: var(--cyan); border-color: var(--cyan); font-weight: 600; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0 10px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 18px 16px; }
+    .kpi b { display: block; font-size: 30px; font-weight: 750; letter-spacing: -.02em; line-height: 1.1; }
+    .kpi span { font-size: 13px; color: var(--muted); }
+    .kpi.a b { color: var(--green); } .kpi.f b { color: var(--violet); } .kpi.r b { color: var(--cyan); } .kpi.p b { color: var(--pink); }
+    .story { margin-top: 64px; }
+    .story h2 { font-size: clamp(24px, 3vw, 32px); }
+    .story p { color: var(--muted); font-size: 17px; margin-bottom: 14px; max-width: 720px; }
+    .story p strong { color: var(--text); }
+    .chart {
+      margin: 26px 0 8px; background: #0b0f17; border: 1px solid var(--border); border-radius: 18px;
+      padding: 8px; overflow-x: auto; min-height: 120px;
+    }
+    .chart .vega-embed { width: 100%; }
+    .chart .vega-embed summary { opacity: .5; }
+    .note { font-size: 13px; color: var(--muted); }
+    .method { margin-top: 70px; padding: 26px 28px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; }
+    .method h2 { font-size: 22px; margin-bottom: 14px; }
+    .method li { color: var(--muted); margin: 0 0 8px 18px; font-size: 15px; }
+    .method code { font-family: var(--mono); font-size: 13px; color: var(--cyan); }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, 1fr); } .controls { top: 64px; } }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <header class="nav">
+    <a href="https://bruhclient123.github.io/" class="logo"><span class="logo-bars"><i></i><i></i><i></i></span><span>Elhadji Keita</span></a>
+    <nav>
+      <a href="https://bruhclient123.github.io/#projects">Projects</a>
+      <a href="https://github.com/bruhclient123/nyc-restaurant-inspections" class="nav-cta" target="_blank" rel="noopener">Code</a>
+    </nav>
+  </header>
+
+  <main class="report">
+    <section class="report-hero">
+      <p class="kicker mono">Data analysis · NYC Open Data · Python + Vega-Altair</p>
+      <h1>Behind the <span class="grad">Letter Grade</span></h1>
+      <p class="lead">Nine in ten New York City restaurants display an A in the window. But only six in ten earn it on their first inspection.
+        This report uses <strong>90,000+ health inspections</strong> from 2023 to 2026 to show how the grading system works and where restaurants fall short.</p>
+      <div class="byline mono">
+        <span>By Elhadji Keita</span>
+        <span>Data: <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j" target="_blank" rel="noopener">NYC DOHMH via NYC Open Data</a></span>
+        <span>Through <span id="through">Dec 2, 2026</span></span>
+      </div>
+    </section>
+
+    <div class="controls">
+      <label>Borough</label>
+      <div class="boro-btns" id="boro-btns"></div>
+      <span class="note" style="margin-left:auto">Updates every chart and stat. Numbers in the text are for all of NYC.</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi a"><b id="k-a">–</b><span>display an A today</span></div>
+      <div class="kpi f"><b id="k-f">–</b><span>earn an A on the first inspection</span></div>
+      <div class="kpi r"><b id="k-r">–</b><span>of failed initial inspections pass the re-inspection with an A</span></div>
+      <div class="kpi p"><b id="k-p">–</b><span>of restaurants were cited for mice at least once</span></div>
+    </div>
+
+    <section class="story">
+      <h2>1. The map: an A almost everywhere</h2>
+      <p>Each of the <strong id="n-graded">24,513</strong> dots is one restaurant's most recent letter grade. Green dominates every borough.
+        Click <strong>B</strong> or <strong>C</strong> in the legend to isolate the rarer grades, or hover any dot to see the restaurant.</p>
+      <div class="chart" id="v-map"></div>
+    </section>
+
+    <section class="story">
+      <h2>2. The second chance</h2>
+      <p>An inspection scores violations as points, and lower is better. A score of 0–13 earns an A. The key rule is that <strong>a restaurant scoring 14 or more on its
+        first inspection isn't graded yet</strong>. It gets an unannounced re-inspection, a median of 120 days later in this data, and is graded on that visit.</p>
+      <p>About 4 in 10 initial inspections score 14 or more. Most of those restaurants clean up in time: nearly two-thirds of the re-inspections that follow end in an A.
+        This second chance is why the grades in restaurant windows look so much better than the first-inspection results.</p>
+      <div class="chart" id="v-funnel"></div>
+    </section>
+
+    <section class="story">
+      <h2>3. The 13-point cliff</h2>
+      <p>Initial inspection scores aren't smooth. They <strong>pile up at 12 and 13</strong>, the last two scores that still earn an A, then drop
+        sharply at 14. A distribution like this usually means the threshold is shaping outcomes. The data can't say why on its own; possible explanations include how violation points add up,
+        how restaurants prepare, and inspector judgment near the line.</p>
+      <div class="chart" id="v-scores"></div>
+    </section>
+
+    <section class="story">
+      <h2>4. Cuisine: same city, different first impressions</h2>
+      <p>The gap between a first-try A and a displayed A varies by cuisine. Fewer than half of Caribbean, Latin American and Chinese restaurants score an A on the first inspection,
+        but more than 8 in 10 display one today. Donut shops (82%) and burger places (78%) score best on the first try.</p>
+      <p class="note">One caution: the data doesn't explain the gap. A plausible factor is that menus with more raw ingredients and prep steps give inspectors more chances to find a violation, so this measures kitchen complexity as well as care.</p>
+      <div class="chart" id="v-cuisines"></div>
+    </section>
+
+    <section class="story">
+      <h2>5. What inspectors find</h2>
+      <p>The most common violation is about the kitchen itself: non-food surfaces that are dirty or unsealed. Pests are close behind.
+        <strong>Conditions that attract pests</strong> appear in nearly a third of inspections with violations, and <strong id="n-pests">53%</strong> of restaurants
+        were cited at least once for mice, rats, roaches or flies between 2023 and 2026.</p>
+      <div class="chart" id="v-violations"></div>
+    </section>
+
+    <section class="method">
+      <h2>Method</h2>
+      <ul>
+        <li><strong>Data:</strong> every inspection since Jan 2023 from the DOHMH Restaurant Inspection Results dataset (283,807 rows), downloaded with <code>src/download.py</code>.</li>
+        <li><strong>Cleaning (<code>src/clean.py</code>):</strong> the raw file has one row per violation, so I collapsed it to one row per inspection (90,219), keyed on restaurant, date and inspection type.
+          I also dropped placeholder records (borough "0", missing inspection type, 0,0 coordinates) and kept each restaurant's latest A/B/C grade (24,513 restaurants).</li>
+        <li><strong>First-try A:</strong> share of initial cycle inspections scoring 0–13 (45,510 inspections). <strong>Re-inspection A:</strong> for initial inspections scoring 14+, the grade at the next cycle inspection when that inspection was a re-inspection.</li>
+        <li><strong>Charts (<code>src/charts.py</code>):</strong> Vega-Altair with a shared dark theme. Each chart is pre-aggregated per borough, and the borough buttons update a shared Vega parameter on all of them.</li>
+        <li><strong>Caveats:</strong> grades shown are the most recent grade in this window. Grades still pending (N, Z, P) are excluded from the "today" figures. Each restaurant counts once, however many times it was inspected.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer mono muted">
+    <span>© Elhadji Keita · <a href="https://bruhclient123.github.io/">Portfolio</a></span>
+    <a href="https://github.com/bruhclient123/nyc-restaurant-inspections" target="_blank" rel="noopener">View the code on GitHub →</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+  <script>
+    const BOROS = ["All NYC", "Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"];
+    const CHARTS = ["map", "funnel", "scores", "cuisines", "violations"];
+    const views = [];
+    let stats = {};
+    const pct = (x) => Math.round(x * 100) + "%";
+
+    function setBoro(b) {
+      document.querySelectorAll("#boro-btns button").forEach((el) => el.classList.toggle("on", el.dataset.b === b));
+      views.forEach((v) => { try { v.signal("boro", b).runAsync(); } catch (e) {} });
+      const s = stats[b];
+      if (!s) return;
+      document.getElementById("k-a").textContent = pct(s.a_today);
+      document.getElementById("k-f").textContent = pct(s.a_first);
+      document.getElementById("k-r").textContent = pct(s.reinsp_a);
+      document.getElementById("k-p").textContent = pct(s.mice);
+      document.getElementById("n-graded").textContent = s.graded.toLocaleString();
+      document.getElementById("n-pests").textContent = pct(s.pests);
+    }
+
+    document.getElementById("boro-btns").innerHTML = BOROS.map((b) => `<button data-b="${b}">${b}</button>`).join("");
+    document.getElementById("boro-btns").addEventListener("click", (e) => { if (e.target.dataset.b) setBoro(e.target.dataset.b); });
+
+    fetch("charts/stats.json").then((r) => r.json()).then((s) => { stats = s; setBoro("All NYC"); });
+    CHARTS.forEach((name) =>
+      vegaEmbed(`#v-${name}`, `charts/${name}.json`, { actions: { export: true, source: false, compiled: false, editor: false }, renderer: name === "map" ? "canvas" : "svg" })
+        .then((res) => { views.push(res.view); const on = document.querySelector("#boro-btns .on"); if (on) res.view.signal("boro", on.dataset.b).runAsync(); })
+        .catch((err) => { document.getElementById(`v-${name}`).innerHTML = `<p class="note" style="padding:20px">Chart failed to load: ${err}</p>`; })
+    );
+  </script>
+</body>
+</html>
